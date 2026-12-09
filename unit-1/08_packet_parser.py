@@ -1,3 +1,4 @@
+
 raw = "Alpha Rover"
 print(f"[{raw}]")
 print(f"[{raw.strip()}]")
@@ -27,4 +28,4 @@ details = details.split(";")
 for i in details:
     key, value = i.split(":")
     print(details)
-    print(key, "->", int(value))
+    print(key, "->", value.strip())
