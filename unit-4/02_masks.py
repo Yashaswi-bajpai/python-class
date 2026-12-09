@@ -53,8 +53,8 @@
 import numpy as np
 battery=np.array([88,15,42,9,67])
 speed=np.array([0.6,0.8,0.0,0.7,0.5])
-risky=(battery<20) and (speed>0.5)
-idle=(speed==0) or (battery<10)
+risky=(battery<20) & (speed>0.5)
+idle=(speed==0) | (battery<10)
 # and and or should be replaced with & and | for element-wise logical operations in numpy arrays.
 #----------------------------------------------------------------------------------------------------
 # import numpy as np
