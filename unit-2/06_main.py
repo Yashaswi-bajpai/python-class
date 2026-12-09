@@ -1,24 +1,24 @@
+import importlib
 
-import sensors
+sensors = importlib.import_module("07_sensors")
 
 readings = [62, 84, 71]
+
 print("threshold:", sensors.THRESHOLD)
 print("average:", sensors.average(readings))
+
 for r in readings:
     print(r, "->", "ALERT" if sensors.is_alert(r) else "ok")
 
 print("__name__ inside main.py is:", __name__)
 print("__name__ inside sensors.py is:", sensors.__name__)
 
-from sensors import is_alert
-import sensors as sn
+is_alert = sensors.is_alert
+print("Direct function access:", is_alert(85))
 
-print(sensors.is_alert(85))
-print(is_alert(85))
-print(sn.is_alert(85))
-
-from sensors import *
+sn = sensors
+print("Module alias:", sn.average(readings))
 
 THRESHOLD = 30.0
-print("my THRESHOLD is", THRESHOLD)
-print("is_alert says", is_alert(50))
+print("Local threshold:", THRESHOLD)
+print("Module threshold:", sensors.THRESHOLD)

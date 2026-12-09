@@ -1,12 +1,14 @@
+
 def factorial(n):
-    if n<=1:
+    if n <= 1:
         return 1
-    return n*factorial(n-1)
+    return n * factorial(n - 1)
 
 print(factorial(5))
-print( factorial(0), factorial(1))
+print(factorial(0), factorial(1))
+
 #------------------------------------------------
-def factorial(n, depth = 0):
+def factorial(n, depth=0):
     pad = " " * depth
     print(f"{pad} factorial {n} called")
     if n <= 1:
@@ -17,12 +19,16 @@ def factorial(n, depth = 0):
     return result
 
 factorial(4)
+
 #-------------------------------------------------
 def countdown(n):
+    if n <= 0:
+        return
     print(n)
     countdown(n - 1)
 
 countdown(3)
+
 #--------------------------------------
 def countdown(n):
     if n <= 0:
@@ -32,15 +38,17 @@ def countdown(n):
     countdown(n - 1)
 
 countdown(3)
+
 #-------------------------------------
-#FIBONACCI SERIES
+# FIBONACCI SERIES
 def fib(n):
     if n <= 1:
         return n
-    return fib(n - 1) + fib(n-2)
+    return fib(n - 1) + fib(n - 2)
 
 for i in range(8):
-    print(fib(i), end = " ")
+    print(fib(i), end=" ")
+
 #------------------------------------
 def factorial_loop(n):
     result = 1
